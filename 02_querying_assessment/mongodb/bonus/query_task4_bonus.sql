@@ -16,5 +16,16 @@
 -- involved, and what SQL concepts you plan to use.
 -- Write in English or Thai. Do not skip this step.
 --
--- Your thinking:
+-- Your thinking: "..how much revenue(sum of price) ..across all recorded 'Orders Table'" and "returned as a single value named total_revenue",
+--                then I use SUM() of total_price, Happy Ending?.
 --
+--                                       -- SQL can SUM this already?, It didn't want to COUNT the records like MQL.
+-- SELECT 
+--     SUM(total_price) AS total_revenue    <-- Simple way with SQL
+-- FROM Orders;
+
+SELECT 
+    'Temporary ID' AS tempPK,            -- $addFields tempPK: "value"
+    SUM(total_price) AS total_revenue
+FROM Orders
+GROUP BY tempPK;                         -- $group

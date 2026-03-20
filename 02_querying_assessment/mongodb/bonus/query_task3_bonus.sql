@@ -16,5 +16,12 @@
 -- involved, and what SQL concepts you plan to use.
 -- Write in English or Thai. Do not skip this step.
 --
--- Your thinking:
+-- Your thinking:  " list of every ingredient with a stock level of 100 or more " name, stock_level and unit in 1 table,
+--                   then select blah blah from ingidy where stock >= 100 
 --
+SELECT 
+    name, 
+    stock_level, 
+    unit
+FROM ingredients
+WHERE stock_level >= 100.00;

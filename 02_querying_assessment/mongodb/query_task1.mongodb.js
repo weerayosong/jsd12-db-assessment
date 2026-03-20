@@ -16,5 +16,15 @@
 // are involved, and what MongoDB concepts you plan to use.
 // Write in English or Thai. Do not skip this step.
 //
-// Your thinking:
+// Your thinking: owner wants..(find what? Boss?) ..which menu items(gotcha! menu_items.name) ..item must be priced under $10.00(menu_items.price<10.00) :D
+//                find all documents that price<10.00, show only name and price.
 //
+use("chrome-burger-db");
+
+
+db.menu_items.find(
+
+  { price: { $lt: 10.00 } },
+  { name: 1, price: 1, _id: 0 }
+
+);

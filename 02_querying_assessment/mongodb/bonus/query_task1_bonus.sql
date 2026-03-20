@@ -16,5 +16,10 @@
 -- involved, and what SQL concepts you plan to use.
 -- Write in English or Thai. Do not skip this step.
 --
--- Your thinking:
+-- Your thinking: owner wants.. which menu items.. priced under $10.00.. Bingo!
 --
+SELECT 
+    name, 
+    price
+FROM MenuItems
+WHERE price < 10.00;

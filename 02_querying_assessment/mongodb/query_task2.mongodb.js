@@ -17,5 +17,28 @@
 // are involved, and what MongoDB concepts you plan to use.
 // Write in English or Thai. Do not skip this step.
 //
-// Your thinking:
+// Your thinking: Easier than SQL way,because of aggregate $ match
+//                1. $ match name 2. $ project them and Bingo!
 //
+use("chrome-burger-db");
+
+
+
+db.orders.aggregate([
+
+  {
+    $match: {
+      "staff.first_name": "Jane",
+      "staff.last_name": "Doe"
+    }
+  },
+
+  {
+    $project: {
+      _id: 0,
+      order_date: 1,
+      total_price: 1
+    }
+  }
+
+]);

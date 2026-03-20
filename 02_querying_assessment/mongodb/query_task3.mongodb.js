@@ -16,5 +16,26 @@
 // are involved, and what MongoDB concepts you plan to use.
 // Write in English or Thai. Do not skip this step.
 //
-// Your thinking:
+// Your thinking: "list of every ingredient with a stock level of 100 or more" >> 1 table, greater than or equal 100, then project them.
 //
+use("chrome-burger-db");
+
+
+db.ingredients.aggregate([
+
+  {
+    $match: { 
+      stock_level: { $gte: 100.00 } 
+    }
+  },
+
+  {
+    $project: {
+      _id: 0,
+      name: 1,
+      stock_level: 1,
+      unit: 1
+    }
+  }
+
+]);
